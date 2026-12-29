@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marco Morlotti | Manutenção, Instalação e Reparos - São Paulo e Região</title>
+    <meta name="description" content="Serviços de elétrica (NR 10), hidráulica, reparos prediais, pintura, transporte, instalação de equipamentos (NR 12), vasos de pressão (NR 13), inflamáveis (NR 20), trabalho em altura (NR 35) e ar condicionado em São Paulo e região.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#111827',
+                            gray: '#1F2937',
+                            amber: '#F59E0B',
+                            yellow: '#EAB308',
+                            light: '#F9FAFB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom subtle animations and scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-pattern {
+            background-color: #111827;
+            background-image: radial-gradient(#1f2937 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-float {
+            animation: pulse-soft 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-amber selection:text-brand-dark">
+
+    <!-- 1. Header / Navegação fixa -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-brand-amber flex items-center justify-center text-brand-dark shadow-lg group-hover:bg-brand-yellow transition-colors">
+                        <i data-lucide="wrench" class="w-6 h-6 stroke-[2.5]"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-lg leading-tight tracking-tight">Marco Morlotti</span>
+                        <span class="text-brand-amber text-xs font-semibold tracking-wider uppercase">Manutenção & Reparos</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-gray-300 hover:text-brand-amber text-sm font-medium transition-colors">Início</a>
+                    <a href="#servicos" class="text-gray-300 hover:text-brand-amber text-sm font-medium transition-colors">Serviços</a>
+                    <a href="#certificacoes" class="text-gray-300 hover:text-brand-amber text-sm font-medium transition-colors">Certificações</a>
+                    <a href="#diferenciais" class="text-gray-300 hover:text-brand-amber text-sm font-medium transition-colors">Sobre</a>
+                    <a href="#orcamento" class="text-gray-300 hover:text-brand-amber text-sm font-medium transition-colors">Orçamento</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+5511912470306" class="text-gray-300 hover:text-brand-amber text-sm font-semibold transition-colors flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-amber"></i>
+                        <span>(11) 91247-0306</span>
+                    </a>
+                    <a href="#orcamento" class="bg-brand-amber hover:bg-brand-yellow text-brand-dark font-bold px-5 py-2.5 rounded-lg text-sm transition-all duration-200 shadow-lg hover:shadow-amber-500/25 flex items-center gap-2">
+                        <span>Solicitar Orçamento</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 rounded-lg focus:outline-none" aria-label="Abrir menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray border-t border-gray-800 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#inicio" class="block text-gray-200 hover:text-brand-amber hover:bg-gray-800 px-4 py-3 rounded-lg font-medium mobile-link">Início</a>
+            <a href="#servicos" class="block text-gray-200 hover:text-brand-amber hover:bg-gray-800 px-4 py-3 rounded-lg font-medium mobile-link">Serviços</a>
+            <a href="#certificacoes" class="block text-gray-200 hover:text-brand-amber hover:bg-gray-800 px-4 py-3 rounded-lg font-medium mobile-link">Certificações</a>
+            <a href="#diferenciais" class="block text-gray-200 hover:text-brand-amber hover:bg-gray-800 px-4 py-3 rounded-lg font-medium mobile-link">Sobre</a>
+            <a href="#orcamento" class="block text-gray-200 hover:text-brand-amber hover:bg-gray-800 px-4 py-3 rounded-lg font-medium mobile-link">Orçamento</a>
+            <div class="pt-2 space-y-2">
+                <a href="tel:+5511912470306" class="block w-full text-center bg-gray-800 hover:bg-gray-700 text-brand-amber font-bold px-5 py-3 rounded-lg transition-colors mobile-link">
+                    Ligar: (11) 91247-0306
+                </a>
+                <a href="#orcamento" class="block w-full text-center bg-brand-amber hover:bg-brand-yellow text-brand-dark font-bold px-5 py-3 rounded-lg transition-colors mobile-link">
+                    Solicitar Orçamento Grátis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="inicio" class="hero-pattern pt-32 pb-20 lg:pt-44 lg:pb-28 relative overflow-hidden">
+        <!-- Decorative glow -->
+        <div class="absolute top-1/4 -right-24 w-96 h-96 bg-brand-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-96 h-96 bg-brand-amber/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <!-- Badges -->
+                <div class="flex flex-wrap items-center gap-2.5 mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-gray border border-gray-700 text-brand-amber text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> NR 10
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-gray border border-gray-700 text-brand-amber text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="cpu" class="w-4 h-4"></i> NR 12
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-gray border border-gray-700 text-brand-amber text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="gauge" class="w-4 h-4"></i> NR 13 (Compressores)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-gray border border-gray-700 text-brand-amber text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="flame" class="w-4 h-4"></i> NR 20
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-gray border border-gray-700 text-brand-amber text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="hard-hat" class="w-4 h-4"></i> NR 35
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Atendimento Rápido
+                    </span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
+                    Manutenção, Instalação e Reparos com <span class="text-brand-amber">Qualidade e Segurança</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl">
+                    Atendemos residências e comércios em São Paulo e região com profissionais qualificados e rigoroso cumprimento das normas técnicas.
+                </p>
+
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#orcamento" class="bg-brand-amber hover:bg-brand-yellow text-brand-dark font-bold px-8 py-4 rounded-xl text-base transition-all duration-200 shadow-lg hover:shadow-amber-500/30 flex items-center justify-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        <span>Pedir Orçamento Grátis</span>
+                    </a>
+                    <a href="#servicos" class="bg-brand-gray hover:bg-gray-700 text-white border border-gray-700 font-semibold px-8 py-4 rounded-xl text-base transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>Ver Serviços</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats / Quick Info Strip -->
+            <div class="mt-16 pt-10 border-t border-gray-800 grid grid-cols-2 md:grid-cols-4 gap-6 text-white">
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-amber">10+</p>
+                    <p class="text-sm text-gray-400 mt-1">Especialidades técnicas</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-amber">SP</p>
+                    <p class="text-sm text-gray-400 mt-1">São Paulo e região</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-amber">100%</p>
+                    <p class="text-sm text-gray-400 mt-1">Residencial e Comercial</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-amber">5 NRs</p>
+                    <p class="text-sm text-gray-400 mt-1">10 • 12 • 13 • 20 • 35</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Seção de Serviços -->
+    <section id="servicos" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-brand-amber font-bold text-sm uppercase tracking-wider">Nossas Especialidades</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2 mb-4">Soluções Completas em Manutenção</h2>
+                <p class="text-gray-600 text-lg">Executamos serviços preventivos e corretivos com acabamento impecável, ferramentas adequadas e total responsabilidade técnica.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Elétrica Residencial e Comercial (NR 10)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Instalações elétricas, quadros de distribuição, tomadas, iluminação, troca de fiação e diagnósticos com total conformidade à norma NR 10.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark bg-amber-100 px-3 py-1 rounded-full">Certificação NR 10</span>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="droplets" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Hidráulica Residencial e Comercial</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Reparo de vazamentos, troca de registros, torneiras, válvulas de descarga, tubulações e manutenção completa de sistemas hidráulicos.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-gray-700 bg-gray-200 px-3 py-1 rounded-full">Atendimento Ágil</span>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="hammer" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Reparos e Manutenções Prediais</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Serviços especializados em alvenaria, instalação e reparos em Dry-Wall, assentamento e conserto de pisos e manutenção de forros.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-gray-700 bg-gray-200 px-3 py-1 rounded-full">Alvenaria • Dry-Wall • Pisos</span>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="truck" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Transporte de Materiais e Equipamentos</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Apoio logístico e transporte seguro de materiais de construção, ferramentas e equipamentos para a sua obra ou empresa.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-gray-700 bg-gray-200 px-3 py-1 rounded-full">Logística Segura</span>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="paint-roller" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Pintura Residencial e Comercial</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Pintura interna e externa, preparação de superfícies, massa corrida, retoques e renovação completa de ambientes com limpeza total.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-gray-700 bg-gray-200 px-3 py-1 rounded-full">Acabamento Premium</span>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="settings" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Instalação de Equipamentos (NR 12)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Montagem, fixação e instalação técnica de máquinas e equipamentos comerciais ou industriais seguindo os padrões de segurança da NR 12.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark bg-amber-100 px-3 py-1 rounded-full">Certificação NR 12</span>
+                </div>
+
+                <!-- Service Card 7 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="gauge" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Compressores e Vasos de Pressão (NR 13)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Inspeção e manutenção em compressores, reservatórios de ar comprimido, válvulas de segurança e vasos de pressão com rigor técnico e conformidade à NR 13.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark bg-amber-100 px-3 py-1 rounded-full">Certificação NR 13</span>
+                </div>
+
+                <!-- Service Card 8 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Serviços com Inflamáveis e Combustíveis (NR 20)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Atuação especializada em áreas e instalações com líquidos inflamáveis e combustíveis, garantindo prevenção de riscos e conformidade legal.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark bg-amber-100 px-3 py-1 rounded-full">Certificação NR 20</span>
+                </div>
+
+                <!-- Service Card 9 -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="hard-hat" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Trabalho em Altura e Fachadas (NR 35)</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">Manutenção em fachadas, telhados, coberturas e locais elevados com uso completo de EPIs, linhas de vida e protocolos da norma NR 35.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark bg-amber-100 px-3 py-1 rounded-full">Certificação NR 35</span>
+                </div>
+
+                <!-- Service Card 10 (Full width on md/lg or centered) -->
+                <div class="reveal group bg-brand-light rounded-2xl p-8 border border-gray-200 hover:border-brand-amber transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl md:col-span-2 lg:col-span-3 flex flex-col md:flex-row md:items-center gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-xl bg-brand-dark text-brand-amber flex items-center justify-center group-hover:bg-brand-amber group-hover:text-brand-dark transition-colors duration-300">
+                        <i data-lucide="wind" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Instalação e Limpeza de Equipamentos de Ar Condicionado</h3>
+                        <p class="text-gray-600 leading-relaxed">Instalação técnica, higienização completa e manutenção preventiva para garantir máxima eficiência energética, durabilidade do equipamento e qualidade do ar para sua família ou equipe.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="#orcamento" onclick="preselectService('Instalação e limpeza de equipamentos de Ar Condicionado')" class="inline-flex items-center gap-2 bg-brand-dark hover:bg-brand-gray text-white font-semibold px-6 py-3 rounded-xl transition-colors">
+                            <span>Solicitar este serviço</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-brand-amber"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5. Seção Dedicada de Certificações e Segurança -->
+    <section id="certificacoes" class="py-20 bg-gray-100 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-brand-amber font-bold text-sm uppercase tracking-wider">Normas Regulamentadoras</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2 mb-4">Certificações e Segurança Garantida</h2>
+                <p class="text-gray-600 text-lg">Nossa equipe atua em total conformidade com as principais normas de segurança do trabalho, garantindo tranquilidade para você e sua empresa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 reveal">
+                <!-- NR 10 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-brand-amber hover:shadow-md transition-all text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-brand-dark text-brand-amber flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-brand-dark">NR 10</h3>
+                    <p class="text-xs text-gray-600 mt-2 leading-relaxed">Segurança em Instalações e Serviços em Eletricidade</p>
+                </div>
+
+                <!-- NR 12 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-brand-amber hover:shadow-md transition-all text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-brand-dark text-brand-amber flex items-center justify-center mb-4">
+                        <i data-lucide="cpu" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-brand-dark">NR 12</h3>
+                    <p class="text-xs text-gray-600 mt-2 leading-relaxed">Segurança no Trabalho em Máquinas e Equipamentos</p>
+                </div>
+
+                <!-- NR 13 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-brand-amber hover:shadow-md transition-all text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-brand-dark text-brand-amber flex items-center justify-center mb-4">
+                        <i data-lucide="gauge" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-brand-dark">NR 13</h3>
+                    <p class="text-xs text-gray-600 mt-2 leading-relaxed">Segurança na Operação e Manutenção de Compressores e Vasos de Pressão</p>
+                </div>
+
+                <!-- NR 20 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-brand-amber hover:shadow-md transition-all text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-brand-dark text-brand-amber flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-brand-dark">NR 20</h3>
+                    <p class="text-xs text-gray-600 mt-2 leading-relaxed">Segurança e Saúde no Trabalho com Inflamáveis e Combustíveis</p>
+                </div>
+
+                <!-- NR 35 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-brand-amber hover:shadow-md transition-all text-center flex flex-col items-center sm:col-span-2 lg:col-span-1">
+                    <div class="w-14 h-14 rounded-full bg-brand-dark text-brand-amber flex items-center justify-center mb-4">
+                        <i data-lucide="hard-hat" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-brand-dark">NR 35</h3>
+                    <p class="text-xs text-gray-600 mt-2 leading-relaxed">Trabalho em Altura e Manutenção em Fachadas e Coberturas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Diferenciais / Por que nos escolher -->
+    <section id="diferenciais" class="py-20 lg:py-28 bg-brand-dark text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-brand-amber font-bold text-sm uppercase tracking-wider">Por que nos escolher</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-6 leading-tight">Compromisso técnico e tranquilidade para o seu imóvel</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                        Seja para um reparo emergencial em casa ou para a manutenção programada da sua empresa, entregamos soluções duradouras, sem surpresas e com total transparência no orçamento.
+                    </p>
+                    <a href="#orcamento" class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-yellow text-brand-dark font-bold px-7 py-3.5 rounded-xl transition-colors shadow-lg">
+                        <span>Falar com Marco Aurélio</span>
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+                    <!-- Differential 1 -->
+                    <div class="bg-brand-gray p-6 rounded-2xl border border-gray-800 hover:border-brand-amber/50 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-brand-amber/10 text-brand-amber flex items-center justify-center mb-4">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Profissionais Certificados</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Atuação rigorosa dentro das normas regulamentadoras NR 10, NR 12, NR 13, NR 20 e NR 35 para máxima segurança.</p>
+                    </div>
+
+                    <!-- Differential 2 -->
+                    <div class="bg-brand-gray p-6 rounded-2xl border border-gray-800 hover:border-brand-amber/50 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-brand-amber/10 text-brand-amber flex items-center justify-center mb-4">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Residencial e Comercial</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Atendimento completo para casas, apartamentos, lojas, escritórios e galpões.</p>
+                    </div>
+
+                    <!-- Differential 3 -->
+                    <div class="bg-brand-gray p-6 rounded-2xl border border-gray-800 hover:border-brand-amber/50 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-brand-amber/10 text-brand-amber flex items-center justify-center mb-4">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">São Paulo e Região</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Ampla cobertura com agilidade no deslocamento para atender você onde precisar.</p>
+                    </div>
+
+                    <!-- Differential 4 -->
+                    <div class="bg-brand-gray p-6 rounded-2xl border border-gray-800 hover:border-brand-amber/50 transition-colors">
+                        <div class="w-12 h-12 rounded-lg bg-brand-amber/10 text-brand-amber flex items-center justify-center mb-4">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Prazo, Limpeza e Segurança</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Organização do início ao fim, respeito aos prazos combinados e cuidado com o seu espaço.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Seção de Orçamento / Contato -->
+    <section id="orcamento" class="py-20 lg:py-28 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-brand-amber font-bold text-sm uppercase tracking-wider">Solicite um Orçamento</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2 mb-4">Vamos resolver a sua necessidade?</h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Preencha o formulário ao lado com os detalhes do serviço. Retornaremos rapidamente com uma avaliação e orçamento sem compromisso.
+                    </p>
+
+                    <div class="space-y-6 bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-amber flex items-center justify-center shrink-0">
+                                <i data-lucide="user-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Responsável</p>
+                                <p class="text-base font-bold text-brand-dark">Marco Aurélio (Marco Morlotti)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-amber flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pinned" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Área de Atendimento</p>
+                                <p class="text-base font-bold text-brand-dark">São Paulo e região</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-amber flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Telefone / WhatsApp</p>
+                                <a href="tel:+5511912470306" class="text-base font-bold text-brand-dark hover:text-brand-amber transition-colors">(11) 91247-0306</a>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-2 text-sm text-emerald-600 font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Atendimento rápido via WhatsApp e telefone
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-white rounded-2xl p-8 sm:p-10 border border-gray-200 shadow-lg">
+                        <form id="quote-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Nome -->
+                                <div>
+                                    <label for="nome" class="block text-sm font-semibold text-brand-dark mb-2">Seu Nome *</label>
+                                    <input type="text" id="nome" required placeholder="Ex: João Silva"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-amber focus:ring-2 focus:ring-brand-amber/20 outline-none transition-all text-gray-800 bg-gray-50 focus:bg-white">
+                                </div>
+
+                                <!-- Telefone / WhatsApp -->
+                                <div>
+                                    <label for="telefone" class="block text-sm font-semibold text-brand-dark mb-2">Telefone / WhatsApp *</label>
+                                    <input type="tel" id="telefone" required placeholder="(11) 99999-9999"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-amber focus:ring-2 focus:ring-brand-amber/20 outline-none transition-all text-gray-800 bg-gray-50 focus:bg-white">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- Tipo de Serviço -->
+                                <div>
+                                    <label for="servico" class="block text-sm font-semibold text-brand-dark mb-2">Tipo de Serviço *</label>
+                                    <select id="servico" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-amber focus:ring-2 focus:ring-brand-amber/20 outline-none transition-all text-gray-800 bg-gray-50 focus:bg-white">
+                                        <option value="" disabled selected>Selecione um serviço</option>
+                                        <option value="Elétrica residencial e comercial (NR 10)">Elétrica residencial e comercial (NR 10)</option>
+                                        <option value="Hidráulica residencial e comercial">Hidráulica residencial e comercial</option>
+                                        <option value="Reparos e manutenções prediais (alvenaria, Dry-Wall, pisos e forro)">Reparos e manutenções prediais</option>
+                                        <option value="Transporte de materiais e equipamentos">Transporte de materiais e equipamentos</option>
+                                        <option value="Pintura residencial e comercial">Pintura residencial e comercial</option>
+                                        <option value="Instalação de equipamentos (NR 12)">Instalação de equipamentos (NR 12)</option>
+                                        <option value="Compressores e Vasos de Pressão (NR 13)">Compressores e Vasos de Pressão (NR 13)</option>
+                                        <option value="Serviços com inflamáveis e combustíveis (NR 20)">Serviços com inflamáveis e combustíveis (NR 20)</option>
+                                        <option value="Trabalho em altura e manutenção em fachadas/coberturas (NR 35)">Trabalho em altura e fachadas (NR 35)</option>
+                                        <option value="Instalação e limpeza de equipamentos de Ar Condicionado">Instalação e limpeza de Ar Condicionado</option>
+                                    </select>
+                                </div>
+
+                                <!-- Tipo de Imóvel -->
+                                <div>
+                                    <label for="imovel" class="block text-sm font-semibold text-brand-dark mb-2">Tipo de Imóvel *</label>
+                                    <select id="imovel" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-amber focus:ring-2 focus:ring-brand-amber/20 outline-none transition-all text-gray-800 bg-gray-50 focus:bg-white">
+                                        <option value="Residencial">Residencial</option>
+                                        <option value="Comercial">Comercial</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Bairro / Cidade -->
+                            <div>
+                                <label for="local" class="block text-sm font-semibold text-brand-dark mb-2">Bairro / Cidade *</label>
+                                <input type="text" id="local" required placeholder="Ex: Vila Leopoldina, São Paulo - SP"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-amber focus:ring-2 focus:ring-brand-amber/20 outline-none transition-all text-gray-800 bg-gray-50 focus:bg-white">
+                            </div>
+
+                            <!-- Descrição -->
+                            <div>
+                                <label for="descricao" class="block text-sm font-semibold text-brand-dark mb-2">Descrição do Serviço *</label>
+                                <textarea id="descricao" rows="4" required placeholder="Descreva brevemente o que precisa ser feito..."
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-amber focus:ring-2 focus:ring-brand-amber/20 outline-none transition-all text-gray-800 bg-gray-50 focus:bg-white resize-none"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full bg-brand-amber hover:bg-brand-yellow text-brand-dark font-bold py-4 px-6 rounded-xl text-base transition-all duration-200 shadow-lg hover:shadow-amber-500/25 flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                <span>Enviar Solicitação de Orçamento</span>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Box (Hidden initially) -->
+                        <div id="form-success" class="hidden mt-6 p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-6 h-6"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-lg text-emerald-900">Solicitação recebida com sucesso!</h4>
+                                    <p class="text-sm text-emerald-800 mt-1 mb-4">Confira o resumo do seu pedido abaixo. Para um retorno ainda mais rápido, envie diretamente para o nosso WhatsApp:</p>
+                                    
+                                    <div id="quote-summary" class="bg-white p-4 rounded-lg border border-emerald-200 text-sm text-gray-700 space-y-1 mb-4">
+                                        <!-- Summary injected via JS -->
+                                    </div>
+
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <a id="whatsapp-send-btn" href="#" target="_blank" rel="noopener noreferrer"
+                                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-lg text-sm transition-colors flex items-center justify-center gap-2">
+                                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                            <span>Enviar Resumo via WhatsApp</span>
+                                        </a>
+                                        <button type="button" onclick="resetForm()" class="bg-white hover:bg-gray-100 text-gray-700 border border-gray-300 font-semibold px-5 py-3 rounded-lg text-sm transition-colors">
+                                            Fazer Nova Solicitação
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-brand-dark text-gray-400 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-brand-amber flex items-center justify-center text-brand-dark">
+                            <i data-lucide="wrench" class="w-5 h-5 stroke-[2.5]"></i>
+                        </div>
+                        <div>
+                            <span class="text-white font-bold text-lg block leading-tight">Marco Morlotti</span>
+                            <span class="text-brand-amber text-[11px] font-semibold uppercase tracking-wider">Manutenção & Reparos</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-gray-400">
+                        Serviços especializados de manutenção, instalação e reparos residenciais e comerciais em São Paulo e região. Qualidade, segurança e normas técnicas (NR 10, 12, 13, 20 e 35).
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#inicio" class="hover:text-brand-amber transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-amber transition-colors">Serviços Prestados</a></li>
+                        <li><a href="#certificacoes" class="hover:text-brand-amber transition-colors">Certificações (NRs)</a></li>
+                        <li><a href="#diferenciais" class="hover:text-brand-amber transition-colors">Sobre Nós</a></li>
+                        <li><a href="#orcamento" class="hover:text-brand-amber transition-colors">Solicitar Orçamento</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Summary -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Principais Serviços</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>• Elétrica (NR 10) e Hidráulica</li>
+                        <li>• Alvenaria, Dry-Wall, Pisos e Forro</li>
+                        <li>• Pintura e Transporte de Materiais</li>
+                        <li>• Equipamentos (NR 12) e Compressores (NR 13)</li>
+                        <li>• Inflamáveis (NR 20) e Trabalho em Altura (NR 35)</li>
+                        <li>• Ar Condicionado (Instalação e Limpeza)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; <span id="current-year"></span> Marco Morlotti | Manutenção & Reparos. Todos os direitos reservados.</p>
+                <p>Responsável: <span class="text-gray-200 font-semibold">Marco Aurélio</span> • <a href="tel:+5511912470306" class="text-brand-amber hover:underline">(11) 91247-0306</a> • São Paulo e região</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="floating-whatsapp-btn"
+       href="https://wa.me/5511912470306" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp"
+       class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Centralized WhatsApp contact number (raw digits with country code)
+        const WHATSAPP_NUMBER = '5511912470306';
+        const DEFAULT_WA_MESSAGE = 'Olá Marco Aurélio, gostaria de solicitar um orçamento.';
+
+        // Dynamically set the floating WhatsApp button URL
+        const floatingWaBtn = document.getElementById('floating-whatsapp-btn');
+        if (floatingWaBtn) {
+            floatingWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_WA_MESSAGE)}`;
+        }
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Preselect service helper
+        function preselectService(serviceName) {
+            const select = document.getElementById('servico');
+            if (select) {
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === serviceName) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Scroll reveal animation using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Interactive Quote Form Handling
+        const quoteForm = document.getElementById('quote-form');
+        const formSuccess = document.getElementById('form-success');
+        const quoteSummary = document.getElementById('quote-summary');
+        const whatsappSendBtn = document.getElementById('whatsapp-send-btn');
+
+        quoteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const servico = document.getElementById('servico').value;
+            const imovel = document.getElementById('imovel').value;
+            const local = document.getElementById('local').value.trim();
+            const descricao = document.getElementById('descricao').value.trim();
+
+            // Render summary HTML
+            quoteSummary.innerHTML = `
+                <p><strong>Nome:</strong> ${escapeHtml(nome)}</p>
+                <p><strong>Telefone/WhatsApp:</strong> ${escapeHtml(telefone)}</p>
+                <p><strong>Serviço:</strong> ${escapeHtml(servico)}</p>
+                <p><strong>Imóvel:</strong> ${escapeHtml(imovel)}</p>
+                <p><strong>Localização:</strong> ${escapeHtml(local)}</p>
+                <p><strong>Descrição:</strong> ${escapeHtml(descricao)}</p>
+            `;
+
+            // Build WhatsApp message
+            const message = `Olá Marco Aurélio! Gostaria de solicitar um orçamento:\n\n` +
+                            `*Nome:* ${nome}\n` +
+                            `*Telefone:* ${telefone}\n` +
+                            `*Serviço:* ${servico}\n` +
+                            `*Imóvel:* ${imovel}\n` +
+                            `*Local:* ${local}\n` +
+                            `*Descrição:* ${descricao}`;
+            
+            // Update WhatsApp button link dynamically using the constant
+            const encodedMessage = encodeURIComponent(message);
+            whatsappSendBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            // Hide form, show confirmation
+            quoteForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+            formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        function resetForm() {
+            quoteForm.reset();
+            formSuccess.classList.add('hidden');
+            quoteForm.classList.remove('hidden');
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+    </script>
+</body>
+</html>
